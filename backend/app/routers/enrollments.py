@@ -15,7 +15,7 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 @router.get("/", response_model=schemas.EnrollmentListResponse)
 def read_enrollments(
     page: int = Query(1, ge=1),
-    page_size: int = Query(10, ge=1, le=100),
+    page_size: int = Query(10, ge=1, le=500),
     camp_id: Optional[int] = None,
     student_id: Optional[int] = None,
     payment_status: Optional[str] = None,

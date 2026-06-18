@@ -10,7 +10,7 @@ router = APIRouter(prefix="/api/camps", tags=["camps"])
 @router.get("/", response_model=schemas.CampListResponse)
 def read_camps(
     page: int = Query(1, ge=1),
-    page_size: int = Query(10, ge=1, le=100),
+    page_size: int = Query(10, ge=1, le=500),
     camp_type: Optional[str] = None,
     name: Optional[str] = None,
     db: Session = Depends(get_db),

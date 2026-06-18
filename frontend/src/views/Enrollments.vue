@@ -261,10 +261,11 @@ const getPaymentTagType = (status) => {
 
 const fetchStudents = async () => {
   try {
-    const res = await getStudents({ page: 1, page_size: 1000 })
+    const res = await getStudents({ page: 1, page_size: 500 })
     studentList.value = res.items
   } catch (error) {
-    console.error('获取学员列表失败')
+    console.error('获取学员列表失败', error)
+    ElMessage.error('获取学员列表失败')
   }
 }
 
@@ -273,7 +274,8 @@ const fetchCamps = async () => {
     const res = await getCamps({ page: 1, page_size: 100 })
     campList.value = res.items
   } catch (error) {
-    console.error('获取营期列表失败')
+    console.error('获取营期列表失败', error)
+    ElMessage.error('获取营期列表失败')
   }
 }
 
